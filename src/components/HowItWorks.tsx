@@ -5,98 +5,72 @@ import { motion } from "framer-motion";
 const steps = [
   {
     num: "01",
-    title: "Add your connections",
+    title: "Bring your people in.",
     description:
-      "Import contacts or add them manually. Build your network one relationship at a time.",
-    icon: (
-      <svg width="28" height="28" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.5">
-        <path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2" />
-        <circle cx="9" cy="7" r="4" />
-        <path d="M19 8v6M22 11h-6" />
-      </svg>
-    ),
+      "Import contacts from your phone, LinkedIn, or add them by hand. Group by circle: work, family, the close ones.",
   },
   {
     num: "02",
-    title: "Track your interactions",
+    title: "Log what matters.",
     description:
-      "Log calls, meetings, and messages. Set to-dos and recurring reminders.",
-    icon: (
-      <svg width="28" height="28" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.5">
-        <rect x="3" y="4" width="18" height="18" rx="2" />
-        <path d="M16 2v4M8 2v4M3 10h18" />
-      </svg>
-    ),
+      "A call, a coffee, a quick text. Drop it in. Set follow-ups so you don't forget what you said you'd do.",
   },
   {
     num: "03",
-    title: "Stay connected",
+    title: "Show up — every time.",
     description:
-      "The freshness system alerts you when relationships need attention. Never lose touch again.",
-    icon: (
-      <svg width="28" height="28" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.5">
-        <path d="M22 11.08V12a10 10 0 11-5.93-9.14" />
-        <path d="M22 4L12 14.01l-3-3" />
-      </svg>
-    ),
+      "Freshness signals tell you who's drifting. Tap a contact to see your shared history before you reach out.",
   },
 ];
 
-const item = {
-  hidden: { opacity: 0, y: 24 },
-  visible: (i: number) => ({
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.5, delay: i * 0.15 },
-  }),
-};
-
 export default function HowItWorks() {
   return (
-    <section id="how-it-works" className="py-20 md:py-28">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.5 }}
-          className="text-center mb-14"
-        >
-          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">
-            Get started in 3 steps
-          </h2>
-        </motion.div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-6 relative">
-          {/* Connecting line (desktop only) */}
-          <div className="hidden md:block absolute top-16 left-[16.67%] right-[16.67%] h-px bg-gradient-to-r from-primary/30 via-primary/20 to-primary/30" />
-
-          {steps.map((s, i) => (
-            <motion.div
-              key={s.num}
-              custom={i}
-              variants={item}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, margin: "-80px" }}
-              className="relative text-center"
-            >
-              {/* Large faded number */}
-              <span className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-2 text-7xl font-bold text-foreground/[0.04] pointer-events-none select-none">
-                {s.num}
+    <section id="how-it-works" className="relative py-24 md:py-32">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+        <div className="grid md:grid-cols-[1fr_1.6fr] gap-10 md:gap-16">
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-80px" }}
+            transition={{ duration: 0.5 }}
+            className="md:sticky md:top-28 md:self-start"
+          >
+            <span className="eyebrow">How it works</span>
+            <h2 className="mt-3 text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tightest leading-[1.05]">
+              Three steps to a network that{" "}
+              <span className="font-serif italic font-normal text-accent-light">
+                stays warm.
               </span>
+            </h2>
+            <p className="mt-5 text-foreground/55 max-w-md leading-relaxed">
+              No complicated setup. No CRM bloat. Just the small acts of
+              attention that compound into real relationships.
+            </p>
+          </motion.div>
 
-              <div className="relative z-10 flex flex-col items-center">
-                <div className="w-14 h-14 rounded-full bg-primary/10 text-primary flex items-center justify-center mb-5 ring-1 ring-primary/20">
-                  {s.icon}
-                </div>
-                <h3 className="text-lg font-semibold mb-2">{s.title}</h3>
-                <p className="text-foreground/60 text-sm leading-relaxed max-w-xs">
+          <ol className="relative">
+            <span className="absolute left-[14px] top-3 bottom-3 w-px bg-gradient-to-b from-accent/0 via-accent/40 to-accent/0" />
+            {steps.map((s, i) => (
+              <motion.li
+                key={s.num}
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-80px" }}
+                transition={{ duration: 0.5, delay: i * 0.1 }}
+                className="relative pl-12 pb-12 last:pb-0"
+              >
+                <span className="absolute left-0 top-0 w-7 h-7 rounded-full border border-accent/40 bg-background flex items-center justify-center text-[11px] font-mono text-accent">
+                  {s.num}
+                </span>
+                <h3 className="text-xl sm:text-2xl font-semibold tracking-tight">
+                  {s.title}
+                </h3>
+                <p className="mt-2 text-foreground/60 leading-relaxed max-w-lg">
                   {s.description}
                 </p>
-              </div>
-            </motion.div>
-          ))}
+              </motion.li>
+            ))}
+          </ol>
         </div>
       </div>
     </section>

@@ -42,13 +42,13 @@ export default function NetworkGraph() {
     const h = () => canvas!.getBoundingClientRect().height;
 
     const contacts = [
-      { name: "Alex", ring: "#22c55e" },
-      { name: "Jordan", ring: "#22c55e" },
-      { name: "Sam", ring: "#f97316" },
-      { name: "Taylor", ring: "#ef4444" },
-      { name: "Morgan", ring: "#7dd3fc" },
-      { name: "Casey", ring: "#22c55e" },
-      { name: "Riley", ring: "#f97316" },
+      { name: "Alex", ring: "#86d391" },
+      { name: "Jordan", ring: "#86d391" },
+      { name: "Sam", ring: "#f0a85c" },
+      { name: "Taylor", ring: "#e57373" },
+      { name: "Morgan", ring: "#7dc8b8" },
+      { name: "Casey", ring: "#86d391" },
+      { name: "Riley", ring: "#f0a85c" },
     ];
 
     const nodes: Node[] = [];
@@ -59,21 +59,19 @@ export default function NetworkGraph() {
       const cy = h() / 2;
       const radius = Math.min(cx, cy) * 0.6;
 
-      // Center node (You)
       nodes.push({
         x: cx,
         y: cy,
         baseX: cx,
         baseY: cy,
         r: 28,
-        color: "#8b5cf6",
-        ringColor: "#8b5cf6",
+        color: "#e8a155",
+        ringColor: "#e8a155",
         label: "You",
         speed: 0.3,
         phase: 0,
       });
 
-      // Surrounding nodes
       contacts.forEach((c, i) => {
         const angle = (Math.PI * 2 * i) / contacts.length - Math.PI / 2;
         const dist = radius + (i % 2 === 0 ? 0 : radius * 0.15);
@@ -85,7 +83,7 @@ export default function NetworkGraph() {
           baseX: nx,
           baseY: ny,
           r: 16 + Math.random() * 6,
-          color: "#7dd3fc",
+          color: "#1c1a23",
           ringColor: c.ring,
           label: c.name,
           speed: 0.2 + Math.random() * 0.3,
@@ -111,19 +109,17 @@ export default function NetworkGraph() {
         n.y = n.baseY + Math.cos(t * n.speed * 0.8 + n.phase) * 6;
       });
 
-      // Draw connection lines
       const center = nodes[0];
       for (let i = 1; i < nodes.length; i++) {
         const n = nodes[i];
         ctx.beginPath();
         ctx.moveTo(center.x, center.y);
         ctx.lineTo(n.x, n.y);
-        ctx.strokeStyle = "rgba(139, 92, 246, 0.15)";
+        ctx.strokeStyle = "rgba(232, 161, 85, 0.22)";
         ctx.lineWidth = 1;
         ctx.stroke();
       }
 
-      // Draw some inter-node connections
       const pairs = [
         [1, 2],
         [2, 3],
@@ -136,32 +132,32 @@ export default function NetworkGraph() {
           ctx.beginPath();
           ctx.moveTo(nodes[a].x, nodes[a].y);
           ctx.lineTo(nodes[b].x, nodes[b].y);
-          ctx.strokeStyle = "rgba(125, 211, 252, 0.08)";
+          ctx.strokeStyle = "rgba(240, 236, 228, 0.06)";
           ctx.lineWidth = 1;
           ctx.stroke();
         }
       });
 
-      // Draw nodes
-      nodes.forEach((n) => {
-        // Outer ring (freshness indicator)
+      nodes.forEach((n, idx) => {
+        const isCenter = idx === 0;
+
         ctx.beginPath();
         ctx.arc(n.x, n.y, n.r + 3, 0, Math.PI * 2);
         ctx.strokeStyle = n.ringColor;
         ctx.lineWidth = 2;
         ctx.stroke();
 
-        // Node fill
         ctx.beginPath();
         ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
         ctx.fillStyle = n.color;
-        ctx.globalAlpha = 0.9;
+        ctx.globalAlpha = isCenter ? 0.95 : 1;
         ctx.fill();
         ctx.globalAlpha = 1;
 
-        // Label
-        ctx.fillStyle = "#ffffff";
-        ctx.font = `${n.r > 20 ? 13 : 11}px system-ui, sans-serif`;
+        ctx.fillStyle = isCenter ? "#0b0a0e" : "#f0ece4";
+        ctx.font = `${isCenter ? 600 : 500} ${
+          n.r > 20 ? 13 : 11
+        }px var(--font-geist-sans), system-ui, sans-serif`;
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
         ctx.fillText(n.label, n.x, n.y);

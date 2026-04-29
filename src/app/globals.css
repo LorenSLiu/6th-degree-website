@@ -3,18 +3,69 @@
 @tailwind utilities;
 
 :root {
-  --background: #0a0e1a;
-  --foreground: #e2e8f0;
+  --background: #0b0a0e;
+  --foreground: #f0ece4;
+  --accent: #e8a155;
 }
 
+html,
 body {
-  color: var(--foreground);
   background: var(--background);
+  color: var(--foreground);
 }
 
-.bg-grid {
+::selection {
+  background: rgba(232, 161, 85, 0.3);
+  color: #fff8ef;
+}
+
+.bg-grid-subtle {
   background-image:
-    linear-gradient(rgba(139, 92, 246, 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(139, 92, 246, 0.03) 1px, transparent 1px);
-  background-size: 60px 60px;
+    linear-gradient(rgba(240, 236, 228, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(240, 236, 228, 0.025) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+.bg-radial-warm {
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 0%, rgba(232, 161, 85, 0.13), transparent 60%),
+    radial-gradient(ellipse 60% 50% at 80% 30%, rgba(232, 133, 115, 0.08), transparent 60%);
+}
+
+.bg-noise {
+  background-image: url("data:image/svg+xml;utf8,<svg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.06 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+}
+
+.eyebrow {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(240, 236, 228, 0.55);
+}
+
+.card-hover {
+  transition:
+    border-color 220ms ease,
+    background-color 220ms ease,
+    transform 220ms ease;
+}
+.card-hover:hover {
+  border-color: rgba(232, 161, 85, 0.3);
+  background-color: rgba(28, 26, 35, 0.7);
+}
+
+@keyframes pulse-soft {
+  0%,
+  100% {
+    opacity: 0.85;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+.pulse-soft {
+  animation: pulse-soft 2.4s ease-in-out infinite;
 }

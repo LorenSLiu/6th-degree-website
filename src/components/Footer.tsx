@@ -3,7 +3,8 @@ const footerLinks = [
     heading: "Product",
     links: [
       { label: "Features", href: "#features" },
-      { label: "How It Works", href: "#how-it-works" },
+      { label: "How it works", href: "#how-it-works" },
+      { label: "Changelog", href: "#" },
     ],
   },
   {
@@ -11,6 +12,7 @@ const footerLinks = [
     links: [
       { label: "About", href: "#" },
       { label: "Blog", href: "#" },
+      { label: "Contact", href: "#" },
     ],
   },
   {
@@ -24,46 +26,31 @@ const footerLinks = [
 
 export default function Footer() {
   return (
-    <footer className="border-t border-card-border pt-12 pb-8">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-          {/* Brand */}
-          <div className="col-span-2 md:col-span-1">
-            <div className="flex items-center gap-2 mb-3">
-              <svg
-                width="20"
-                height="20"
-                viewBox="0 0 24 24"
-                fill="none"
-                className="text-primary"
-              >
-                <circle cx="12" cy="12" r="4" fill="currentColor" />
-                <circle cx="4" cy="6" r="2" fill="#7dd3fc" />
-                <circle cx="20" cy="6" r="2" fill="#7dd3fc" />
-                <circle cx="4" cy="18" r="2" fill="#7dd3fc" />
-                <circle cx="20" cy="18" r="2" fill="#7dd3fc" />
-                <line x1="12" y1="12" x2="4" y2="6" stroke="#334155" strokeWidth="1" />
-                <line x1="12" y1="12" x2="20" y2="6" stroke="#334155" strokeWidth="1" />
-                <line x1="12" y1="12" x2="4" y2="18" stroke="#334155" strokeWidth="1" />
-                <line x1="12" y1="12" x2="20" y2="18" stroke="#334155" strokeWidth="1" />
-              </svg>
-              <span className="font-semibold">6th Degree</span>
+    <footer className="relative border-t border-card-border pt-16 pb-10 mt-12">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+        <div className="grid grid-cols-2 md:grid-cols-5 gap-10">
+          <div className="col-span-2">
+            <div className="flex items-center gap-2.5 mb-4">
+              <Logo />
+              <span className="font-medium tracking-tight">6th Degree</span>
             </div>
-            <p className="text-sm text-foreground/50">
-              Your network, visualized.
+            <p className="text-sm text-foreground/55 max-w-xs leading-relaxed">
+              The personal CRM for people who care about who they keep close.
+            </p>
+            <p className="mt-6 text-xs text-foreground/35 font-mono">
+              Made for the small, real moments.
             </p>
           </div>
 
-          {/* Link columns */}
           {footerLinks.map((col) => (
             <div key={col.heading}>
-              <h4 className="text-sm font-semibold mb-3">{col.heading}</h4>
-              <ul className="space-y-2">
+              <h4 className="eyebrow mb-4">{col.heading}</h4>
+              <ul className="space-y-2.5">
                 {col.links.map((l) => (
                   <li key={l.label}>
                     <a
                       href={l.href}
-                      className="text-sm text-foreground/50 hover:text-foreground transition-colors"
+                      className="text-sm text-foreground/60 hover:text-foreground transition-colors"
                     >
                       {l.label}
                     </a>
@@ -74,17 +61,20 @@ export default function Footer() {
           ))}
         </div>
 
-        {/* Social icons placeholder + copyright */}
-        <div className="mt-12 pt-8 border-t border-card-border flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-sm text-foreground/40">
-            &copy; 2026 6th Degree. All rights reserved.
+        <div className="mt-14 pt-8 border-t border-card-border flex flex-col sm:flex-row items-center justify-between gap-4">
+          <p className="text-xs text-foreground/35">
+            © 2026 6th Degree. All rights reserved.
           </p>
-          <div className="flex items-center gap-4">
-            {["X", "LI", "GH"].map((s) => (
+          <div className="flex items-center gap-2">
+            {[
+              ["X", "https://x.com"],
+              ["LI", "https://linkedin.com"],
+              ["GH", "https://github.com"],
+            ].map(([s, href]) => (
               <a
                 key={s}
-                href="#"
-                className="w-8 h-8 rounded-full bg-card border border-card-border flex items-center justify-center text-xs text-foreground/40 hover:text-foreground hover:border-foreground/30 transition-colors"
+                href={href}
+                className="w-8 h-8 rounded-full border border-card-border bg-surface flex items-center justify-center text-[10px] tracking-wider text-foreground/45 hover:text-foreground hover:border-foreground/30 transition-colors"
               >
                 {s}
               </a>
@@ -93,5 +83,21 @@ export default function Footer() {
         </div>
       </div>
     </footer>
+  );
+}
+
+function Logo() {
+  return (
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden>
+      <line x1="12" y1="12" x2="4.5" y2="6.5" stroke="#e8a155" strokeOpacity="0.5" strokeWidth="0.9" />
+      <line x1="12" y1="12" x2="19.5" y2="6.5" stroke="#e8a155" strokeOpacity="0.5" strokeWidth="0.9" />
+      <line x1="12" y1="12" x2="4.5" y2="17.5" stroke="#e8a155" strokeOpacity="0.5" strokeWidth="0.9" />
+      <line x1="12" y1="12" x2="19.5" y2="17.5" stroke="#e8a155" strokeOpacity="0.5" strokeWidth="0.9" />
+      <circle cx="4.5" cy="6.5" r="1.6" fill="#f0ece4" opacity="0.85" />
+      <circle cx="19.5" cy="6.5" r="1.6" fill="#f0ece4" opacity="0.85" />
+      <circle cx="4.5" cy="17.5" r="1.6" fill="#f0ece4" opacity="0.85" />
+      <circle cx="19.5" cy="17.5" r="1.6" fill="#f0ece4" opacity="0.85" />
+      <circle cx="12" cy="12" r="3.4" fill="#e8a155" />
+    </svg>
   );
 }
